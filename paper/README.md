@@ -25,9 +25,15 @@ of public data into `data/`, which is not committed):
 bash paper/run_study.sh
 ```
 
+The inputs are pinned: `data_manifest.json` lists the SHA-256 of every downloaded file (the hashes recorded
+when the results were computed), and `fetch_data.py` refuses a download that differs.
+
 To check the recorded results without re-running them: `osaudit`; to also check the inputs' SHA-256:
 `osaudit results --inputs` after `python paper/fetch_data.py`; to re-run every instrument and compare:
 `osaudit results --rerun`.
+
+Every number allowance in `osaudit.toml` is scoped to one occurrence (file, line, occurrence), so it cannot
+silently cover a number added later.
 
 ## Build the PDF
 

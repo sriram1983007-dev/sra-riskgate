@@ -13,10 +13,11 @@ if [ -n "$(git status --porcelain -- paper/study osaudit.toml sra_riskgate)" ]; 
   exit 1
 fi
 [ -d .venv-paper ] || uv venv -q --python 3.13 .venv-paper
-uv pip install -q -p .venv-paper -e . "osaudit==0.7.0" huggingface_hub
+# osaudit pinned to the commit used for the audit (scoped allowances need a version newer than 0.7.0 on PyPI)
+uv pip install -q -p .venv-paper -e . "osaudit @ git+https://github.com/ASSERT-KTH/osaudit@79e3bb737266e3162f66e4f213a4e985975bd5fb" huggingface_hub
 source .venv-paper/bin/activate
 
-python paper/fetch_data.py > /dev/null
+python paper/fetch_data.py
 B=paper/data/sra-bench-results
 S=paper/data/sra-stablecoin-risk-bench/data/benchmark
 W=paper/data/sra-real-world-poisoning

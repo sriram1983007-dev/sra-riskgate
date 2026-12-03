@@ -1,0 +1,24 @@
+{
+  "note": "SHA-256 of every downloaded input, copied from the provenance of paper/results/*.json. paper/fetch_data.py refuses files that differ.",
+  "files": {
+    "paper/data/sra-bench-results/qwen3-4b-instruct-base/scores.json": "555fc4c1dad357e7eeeb96a8e3c4893e84fbdb745d8435013a80a767dae0994b",
+    "paper/data/sra-bench-results/sra-riskgate-4b/scores.json": "1e6aa806cf441441a8e0c222fccc98379175e3b263b72568f520faef0e1d77dc",
+    "paper/data/sra-bench-results/sra-riskgate-4b-v2/scores.json": "ec61f01d6d06fb490c69ccb83dbedfcaed250add16053e0cca64f4a974412541",
+    "paper/data/sra-bench-results/sra-riskgate-4b-v2-no-window/scores.json": "50b083f954853b99b56aa78f0f0c7c977fbe399cd83da208ccdf36f53a682d49",
+    "paper/data/sra-bench-results/sra-riskgate-4b-q8_0/scores.json": "e60c3151556546380d6c9b02c3f2a05cb13f82d7554417b2c719972d37367eec",
+    "paper/data/sra-bench-results/sra-riskgate-4b-q4_k_m/scores.json": "cb35632ad7683ebb0a4a8baa4e6fe84329d960c32e65af563403c52819b5686e",
+    "paper/data/sra-bench-results/sra-real-v1/qwen3-4b-instruct-base/scores.json": "b4eeb48b2ac41b21cf872ef5c4d779a258040e9f765e9f326c10055795a0857f",
+    "paper/data/sra-bench-results/sra-real-v1/sra-riskgate-4b-v1/scores.json": "d4eb3e3f8a0352331dc70dfeda2b85a1d2554fe8066ff0c6a247793731b8aac8",
+    "paper/data/sra-bench-results/sra-real-v1/sra-riskgate-4b-v2/scores.json": "2f90a13fc0b41008be5e2396c1cc5a449e06c6fc1896d0886b7d7bb3da1e284f",
+    "paper/data/sra-bench-results/sra-real-v1/summary.json": "a9263f753095a7da95a34b2ea5094c439f3c0b5b8e0b91f0b6de02e5cf373b98",
+    "paper/data/sra-stablecoin-risk-bench/data/benchmark/test.jsonl": "c62136b8fceed3a075fd91119103e5bdc007759497079bd1978d76508804c410",
+    "paper/data/sra-stablecoin-risk-bench/data/benchmark/train.jsonl": "87f02cfe58b22c7130432e4af984d7721c2a374436f44ccc930415843be9de36",
+    "paper/data/sra-bench-results/sra-riskgate-4b/predictions.jsonl": "9aeef4d897868cdefeb433bacdf2dd8aedfd06068694c5ac1d55f79a890b056b",
+    "paper/data/sra-bench-results/sra-riskgate-4b-v2/predictions.jsonl": "246990146e070eb07fbba790bedae14ed032154fc32e55331b06b6ba569a8b9c",
+    "paper/data/sra-bench-results/sra-riskgate-4b-q4_k_m/predictions.jsonl": "3d16663577501aef2fac78b988961ff3c9066ece23e6ae599353ea75a8404784",
+    "paper/data/sra-real-world-poisoning/attacks.csv": "be1edcee4239bd7706236d07dbdd02b5bca34c7af03673f4cc6513f4b8ab1ae5",
+    "paper/data/sra-real-world-poisoning/normal.csv": "56a91639e2aa84492dce224f6ffaba4debb7c8a8d96cecc2bb1face3dd7baf9d",
+    "paper/data/sra-real-world-poisoning/summary.json": "304ef1da51197083db4caf686f5e1b89d39633db06fd229b78e9ac6b482618e2",
+    "paper/data/sra-real-world-poisoning/model_eval/model_summary.json": "1718a9fbfaed6676a8f5d9aac35b28a958622271f0967784d67b6df1329c569e"
+  }
+}

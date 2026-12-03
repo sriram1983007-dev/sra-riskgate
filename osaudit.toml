@@ -2,6 +2,7 @@ schema = "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/
 
 # Open-science audit of the paper (https://github.com/ASSERT-KTH/osaudit).
 # Every number in paper/main.tex is traced to a results file below, derived from one, or allowed with a reason.
+# Each allowance covers exactly one occurrence (file, line, occurrence), with its citation where the line cites one.
 # Results files are produced by paper/run_study.sh, which runs each instrument through `osaudit run`.
 
 [paper]
@@ -33,107 +34,321 @@ expr = "16 * 16 * 16 * 16 * 16 * 16 / 1000000"
 
 [[numbers.allow]]
 value = "2025"
+file = "paper/main.tex"
+line = 96
+occurrence = 1
 reason = "publication year of cited standards and documents"
 
 [[numbers.allow]]
 value = "2026"
+file = "paper/main.tex"
+line = 21
+occurrence = 1
+reason = "year of this paper, of its data window and of cited documents"
+
+[[numbers.allow]]
+value = "2026"
+file = "paper/main.tex"
+line = 32
+occurrence = 1
+reason = "year of this paper, of its data window and of cited documents"
+
+[[numbers.allow]]
+value = "2026"
+file = "paper/main.tex"
+line = 96
+occurrence = 1
+reason = "year of this paper, of its data window and of cited documents"
+
+[[numbers.allow]]
+value = "2026"
+file = "paper/main.tex"
+line = 171
+occurrence = 1
 reason = "year of this paper, of its data window and of cited documents"
 
 [[numbers.allow]]
 value = "3009"
+file = "paper/main.tex"
+line = 27
+occurrence = 1
+reason = "name of the token standard EIP-3009, not a measurement"
+
+[[numbers.allow]]
+value = "3009"
+file = "paper/main.tex"
+line = 47
+occurrence = 1
 reason = "name of the token standard EIP-3009, not a measurement"
 cite = "eip3009"
 
 [[numbers.allow]]
+value = "3009"
+file = "paper/main.tex"
+line = 67
+occurrence = 1
+reason = "name of the token standard EIP-3009, not a measurement"
+
+[[numbers.allow]]
+value = "3009"
+file = "paper/main.tex"
+line = 104
+occurrence = 1
+reason = "name of the token standard EIP-3009, not a measurement"
+
+[[numbers.allow]]
+value = "3009"
+file = "paper/main.tex"
+line = 106
+occurrence = 1
+reason = "name of the token standard EIP-3009, not a measurement"
+
+[[numbers.allow]]
 value = "712"
+file = "paper/main.tex"
+line = 67
+occurrence = 1
+reason = "name of the typed-data standard EIP-712, not a measurement"
+
+[[numbers.allow]]
+value = "712"
+file = "paper/main.tex"
+line = 106
+occurrence = 1
+reason = "name of the typed-data standard EIP-712, not a measurement"
+cite = "eip712"
+
+[[numbers.allow]]
+value = "712"
+file = "paper/main.tex"
+line = 106
+occurrence = 2
 reason = "name of the typed-data standard EIP-712, not a measurement"
 cite = "eip712"
 
 [[numbers.allow]]
 value = "2612"
+file = "paper/main.tex"
+line = 67
+occurrence = 1
 reason = "name of the permit standard EIP-2612, not a measurement"
 cite = "eip2612"
 
 [[numbers.allow]]
 value = "7702"
+file = "paper/main.tex"
+line = 27
+occurrence = 1
+reason = "name of the account-code standard EIP-7702, not a measurement"
+
+[[numbers.allow]]
+value = "7702"
+file = "paper/main.tex"
+line = 66
+occurrence = 1
+reason = "name of the account-code standard EIP-7702, not a measurement"
+
+[[numbers.allow]]
+value = "7702"
+file = "paper/main.tex"
+line = 71
+occurrence = 1
 reason = "name of the account-code standard EIP-7702, not a measurement"
 cite = "eip7702"
 
 [[numbers.allow]]
 value = "4337"
+file = "paper/main.tex"
+line = 27
+occurrence = 1
+reason = "name of the account-abstraction standard ERC-4337, not a measurement"
+
+[[numbers.allow]]
+value = "4337"
+file = "paper/main.tex"
+line = 47
+occurrence = 1
 reason = "name of the account-abstraction standard ERC-4337, not a measurement"
 cite = "eip4337"
 
 [[numbers.allow]]
+value = "4337"
+file = "paper/main.tex"
+line = 69
+occurrence = 1
+reason = "name of the account-abstraction standard ERC-4337, not a measurement"
+
+[[numbers.allow]]
 value = "402"
+file = "paper/main.tex"
+line = 47
+occurrence = 1
 reason = "HTTP status code 402 (Payment Required), used by x402"
 cite = "x402"
 
 [[numbers.allow]]
 value = "256"
+file = "paper/main.tex"
+line = 84
+occurrence = 1
+reason = "name of the hash function SHA-256 (and HMAC-SHA256), not a measurement"
+
+[[numbers.allow]]
+value = "256"
+file = "paper/main.tex"
+line = 94
+occurrence = 1
+reason = "name of the hash function SHA-256 (and HMAC-SHA256), not a measurement"
+
+[[numbers.allow]]
+value = "256"
+file = "paper/main.tex"
+line = 96
+occurrence = 1
+reason = "name of the hash function SHA-256 (and HMAC-SHA256), not a measurement"
+
+[[numbers.allow]]
+value = "256"
+file = "paper/main.tex"
+line = 98
+occurrence = 1
 reason = "name of the hash function SHA-256 (and HMAC-SHA256), not a measurement"
 
 [[numbers.allow]]
 value = "10"
+file = "paper/main.tex"
+line = 96
+occurrence = 1
+reason = "name of the OWASP Top 10 lists, and the exponent of the learning rate 10^-4 in training/train.py"
+
+[[numbers.allow]]
+value = "10"
+file = "paper/main.tex"
+line = 96
+occurrence = 2
+reason = "name of the OWASP Top 10 lists, and the exponent of the learning rate 10^-4 in training/train.py"
+
+[[numbers.allow]]
+value = "10"
+file = "paper/main.tex"
+line = 112
+occurrence = 1
 reason = "name of the OWASP Top 10 lists, and the exponent of the learning rate 10^-4 in training/train.py"
 
 [[numbers.allow]]
 value = "100"
+file = "paper/main.tex"
+line = 87
+occurrence = 1
 reason = "the extra seconds of validity Circle's Gateway client SDK adds to a seven-day signature, a constant of that SDK"
-cite = "gateway"
 
 [[numbers.allow]]
 value = "16"
+file = "paper/main.tex"
+line = 112
+occurrence = 1
 reason = "effective training batch size, set in training/train.py (2 per device x 8 accumulation steps)"
 
 [[numbers.allow]]
 value = "32"
+file = "paper/main.tex"
+line = 112
+occurrence = 1
 reason = "LoRA rank, set in training/train.py"
 
 [[numbers.allow]]
 value = "3,072"
+file = "paper/main.tex"
+line = 112
+occurrence = 1
 reason = "maximum training sequence length in tokens, set in training/train.py"
 
 [[numbers.allow]]
 value = "2507"
+file = "paper/main.tex"
+line = 112
+occurrence = 1
 reason = "release tag in the base model's name, Qwen3-4B-Instruct-2507"
 cite = "qwen3"
 
 [[numbers.allow]]
 value = "512"
+file = "paper/main.tex"
+line = 116
+occurrence = 1
 reason = "maximum new tokens per answer, set in eval/run_eval.py for every published run"
 cite = "results"
 
 [[numbers.allow]]
 value = "2.5"
+file = "paper/main.tex"
+line = 145
+occurrence = 1
 reason = "size in GB of the published Q4_K_M model file"
-cite = "model"
 
 [[numbers.allow]]
 value = "18"
+file = "paper/main.tex"
+line = 171
+occurrence = 1
 reason = "day of the month on which the real-world data window ends (18 November 2026)"
 cite = "realworld"
 
 [[numbers.allow]]
 value = "90"
+file = "paper/main.tex"
+line = 27
+occurrence = 1
+reason = "length in days of the real-world data window, a parameter of the query"
+
+[[numbers.allow]]
+value = "90"
+file = "paper/main.tex"
+line = 171
+occurrence = 1
 reason = "length in days of the real-world data window, a parameter of the query"
 cite = "realworld"
 
 [[numbers.allow]]
+value = "90"
+file = "paper/main.tex"
+line = 189
+occurrence = 1
+reason = "length in days of the real-world data window, a parameter of the query"
+
+[[numbers.allow]]
+value = "90"
+file = "paper/main.tex"
+line = 237
+occurrence = 1
+reason = "length in days of the real-world data window, a parameter of the query"
+
+[[numbers.allow]]
 value = "200"
+file = "paper/main.tex"
+line = 171
+occurrence = 1
 reason = "upper bound on payees per wallet used to sample normal payments, a parameter of the query"
 cite = "realworld"
 
 [[numbers.allow]]
 value = "1,000"
+file = "paper/main.tex"
+line = 195
+occurrence = 1
 reason = "per-payment limit in USDC of the policy used for the model's real-payment run, a setting"
-cite = "realworld"
 
 [[numbers.allow]]
 value = "25.075"
+file = "paper/main.tex"
+line = 199
+occurrence = 1
 reason = "amount in USDG of the on-chain loan repayment checked with verify_settlement (Robinhood Chain transaction 0xe85c07f5)"
 
 [[numbers.allow]]
 value = "450"
+file = "paper/main.tex"
+line = 246
+occurrence = 1
 reason = "number of runs planned in the registered study protocol"
 cite = "deference"

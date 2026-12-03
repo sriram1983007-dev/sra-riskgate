@@ -1,30 +1,55 @@
-"""Download the published files the paper's instruments read, into paper/data/ (not committed).
+"""Download the published files the paper's instruments read, into paper/data/ (not committed), and check
+each one against the SHA-256 pinned in paper/data_manifest.json.
 
     python paper/fetch_data.py
 
-Every file is public on the Hugging Face Hub. Each results file records the sha256 of every input it read,
-so a later run on different files is detected (`osaudit results --inputs`).
+Every file is public on the Hugging Face Hub. The pinned hashes are the ones recorded in the provenance of
+paper/results/*.json when the results were computed, so a re-run reads exactly the same bytes. If a dataset
+changes upstream, the download is refused instead of silently producing different numbers.
 """
+import hashlib
+import json
+import sys
 from pathlib import Path
 
 from huggingface_hub import hf_hub_download
 
-OUT = Path(__file__).resolve().parent / "data"
-FILES = {
-    "sriram1983007/sra-bench-results": [
-        f"{run}/scores.json" for run in ("qwen3-4b-instruct-base", "sra-riskgate-4b", "sra-riskgate-4b-v2",
-                                          "sra-riskgate-4b-v2-no-window", "sra-riskgate-4b-q8_0",
-                                          "sra-riskgate-4b-q4_k_m")
-    ] + [f"{run}/predictions.jsonl" for run in ("sra-riskgate-4b", "sra-riskgate-4b-v2", "sra-riskgate-4b-q4_k_m")]
-      + [f"sra-real-v1/{run}/scores.json" for run in ("qwen3-4b-instruct-base", "sra-riskgate-4b-v1",
-                                                      "sra-riskgate-4b-v2")]
-      + ["sra-real-v1/summary.json"],
-    "sriram1983007/sra-stablecoin-risk-bench": ["data/benchmark/test.jsonl", "data/benchmark/train.jsonl"],
-    "sriram1983007/sra-real-world-poisoning": ["attacks.csv", "normal.csv", "summary.json",
-                                               "model_eval/model_summary.json"],
-}
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+REPOS = {"sra-bench-results", "sra-stablecoin-risk-bench", "sra-real-world-poisoning"}
 
-for repo, files in FILES.items():
-    for f in files:
-        path = hf_hub_download(repo, f, repo_type="dataset", local_dir=OUT / repo.split("/")[1])
-        print(path)
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main() -> int:
+    pins = json.loads((HERE / "data_manifest.json").read_text())["files"]
+    bad = []
+    for rel, want in pins.items():
+        repo, _, name = rel.removeprefix("paper/data/").partition("/")
+        if repo not in REPOS:
+            sys.exit(f"unexpected input {rel}")
+        local = Path(hf_hub_download(f"sriram1983007/{repo}", name, repo_type="dataset",
+                                     local_dir=HERE / "data" / repo))
+        got = sha256(local)
+        status = "ok" if got == want else "CHANGED"
+        print(f"{status:7} {rel}")
+        if got != want:
+            bad.append((rel, want, got))
+    for rel, want, got in bad:
+        print(f"\n{rel}\n  pinned   {want}\n  download {got}", file=sys.stderr)
+    if bad:
+        print(f"\n{len(bad)} file(s) differ from the pinned versions; the published numbers were not computed "
+              "from them.", file=sys.stderr)
+        return 1
+    print(f"\nall {len(pins)} inputs match their pinned SHA-256")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

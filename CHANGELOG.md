@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.1 — 2026-12-08
+
+No code or decision changes; 2.0.0 code runs unchanged.
+
+### Documentation
+- **Reproduce the paper:** the README now leads with the paper's open-science audit. Every number in
+  `paper/main.tex` is traced by [osaudit](https://github.com/ASSERT-KTH/osaudit) to a results file under
+  `paper/results/`, produced through `osaudit run` from inputs pinned by SHA-256 (`paper/data_manifest.json`);
+  `osaudit` checks it and `bash paper/run_study.sh` recomputes everything from the public data.
+- The paper (`paper/SRA-RiskGate-paper.pdf`) is the second version: the pre-sign library, verifiable decisions,
+  model v2, the real-world evaluation on confirmed address-poisoning attacks, and the guard benchmark.
+
 ## 2.0.0 — 2026-11-23
 
 ### Added: SRA-RiskGate Cloud

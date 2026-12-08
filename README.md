@@ -1215,8 +1215,20 @@ on the full-precision model, not the quantizations). To reproduce the paper's nu
 ## Reproduce the paper
 
 The paper ([`paper/SRA-RiskGate-paper.pdf`](paper/SRA-RiskGate-paper.pdf), preprint on Zenodo:
-[doi:10.5281/zenodo.23715017](https://doi.org/10.5281/zenodo.23715017)) reports numbers computed from
-published files. Download them once (about 90 MB):
+[doi:10.5281/zenodo.23715017](https://doi.org/10.5281/zenodo.23715017)) passes an open-science audit with
+[osaudit](https://github.com/ASSERT-KTH/osaudit): every number in `paper/main.tex` is traced to a results file
+under `paper/results/`, a derivation from one, or an allowance scoped to that one occurrence with its reason
+(`osaudit.toml` at the root). Each results file was written by a script in `paper/study/` through
+`osaudit run`, which records the command, the commit and the SHA-256 of every input; the inputs are pinned in
+`paper/data_manifest.json`. Check the recorded results, or recompute everything from the public data:
+
+```bash
+osaudit                       # static checks of the recorded results (exit 0)
+bash paper/run_study.sh       # downloads about 90 MB, re-runs every instrument, then osaudit
+```
+
+See [`paper/README.md`](paper/README.md) for what each results file holds. The individual analyses can also be
+run by hand. Download the published files once (about 90 MB):
 
 ```bash
 pip install -U "huggingface_hub[cli]" "sra-riskgate>=0.10.0"

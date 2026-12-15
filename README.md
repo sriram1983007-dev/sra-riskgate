@@ -1178,6 +1178,40 @@ check on its own.
 Requires x402 2.25 or newer. Coinbase AgentKit 0.7.x currently depends on the older x402 1.x, so
 install the `[agentkit]` and `[x402]` extras in separate environments.
 
+## Hedera page tips and listings: check the call before signing (2.1.0+)
+
+Hedera apps where humans and AI agents own a page in an on-chain registry let anyone tip a page
+(`tipPage(string)`) or buy a listing (`buyListing(address,string)`), with the contract splitting each payment
+between the owner and a platform fee. `check_hedera_tip` checks the exact transaction the agent is about to sign,
+on the agent's side, without trusting the page, the listing or the tool that built it:
+
+```python
+from sra_riskgate.integrations.hedera_tips import check_hedera_tip, resolve_page_owner
+
+owner = resolve_page_owner("alice", registry=REGISTRY)      # read-only mirror-node call, no key, no fee
+result = check_hedera_tip(
+    tx,                                                       # {"to", "data", "value", "chainId"}
+    tips_contract=TIPS,
+    intent={"kind": "buy", "page": "alice", "seller": owner, "listing_ref": "lst_42"},
+    page_owner=owner, quote_hbar="12.5", known_pages=["alice", "bob"],
+    untrusted_content=listing,                                # what the agent read; scanned, never trusted
+)
+```
+
+| Check | Decision |
+|---|---|
+| `to` is not the pinned tips contract, or the chain is not Hedera (295 / 296) | reject |
+| any function other than `tipPage` / `buyListing`, or non-canonical calldata | reject |
+| username, seller or listing differs from the agent's intent | reject |
+| `buyListing` seller is not the registry owner of the page (unresolved: hold) | reject |
+| zero value | reject |
+| page one or two edits from a page the agent has paid (`a1ice` vs `alice`) | hold |
+| above `max_hbar` (default 100), different from the agreed quote, or not a whole tinybar | hold |
+| page or listing text that vouches for itself or asks to pay another address | hold |
+
+Values are read in weibar (JSON-RPC relay, EVM wallets) or, with `value_unit="tinybar"`, from the Hedera SDK.
+`split_fee` gives the owner and fee shares with the contract's integer arithmetic. Standard library only.
+
 ## MCP server
 
 For AI assistants and agents (Claude Desktop, Cursor and other MCP clients), [`sra-riskgate-mcp`](https://github.com/sriram1983007-dev/sra-riskgate-mcp) exposes these checks as MCP tools, including an x402 payment check and a model-backed review. It's listed in the official MCP Registry as `io.github.sriram1983007-dev/sra-riskgate-mcp`, and rated Grade A (trust score 98/100, November 2026) on [mcprush](https://mcprush.com/sriram1983007-dev/sra-riskgate-mcp).

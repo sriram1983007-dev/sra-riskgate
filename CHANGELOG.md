@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0 — 2026-12-14
+
+### Added: Hedera page tips and listings
+- **`sra_riskgate.integrations.hedera_tips`**: `check_hedera_tip` approves, holds or rejects the exact
+  `tipPage` / `buyListing` transaction an agent is about to sign on Hedera (chain 295 / 296): pinned contract and
+  chain, strict canonical ABI decoding, intent match, seller bound to the page's registry owner, look-alike
+  usernames, amount limit and quote drift, whole-tinybar values, and self-vouching or payee-change text in the
+  page or listing. Flags `HEDERA_TIP_*`; fails closed.
+- `resolve_page_owner` reads a page's owner from the registry through a Hedera mirror node (read-only, optional);
+  `split_fee` reproduces the contract's owner / fee split; `find_lookalike_username`, `decode_tip_call`.
+- No new dependencies; no decision changes elsewhere.
+
 ## 2.0.1 — 2026-12-08
 
 No code or decision changes; 2.0.0 code runs unchanged.

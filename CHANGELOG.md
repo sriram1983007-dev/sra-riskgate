@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.1 — 2026-12-14
+
+No decision changes.
+
+- **OWASP and category mapping for the Hedera flags:** the 13 `HEDERA_TIP_*` flags from 2.1.0 are now mapped in
+  `sra_riskgate.threats`, so `audit_report`, evidence packs and receipt reports count them (integrity, payee,
+  limits, negotiation, fail closed) instead of reporting them as `other`. They map to OWASP entries already
+  addressed, so coverage stays at 13 of 20.
+- PyPI keywords: `hedera`, `hbar`, `hedera-evm`.
+
 ## 2.1.0 — 2026-12-14
 
 ### Added: Hedera page tips and listings

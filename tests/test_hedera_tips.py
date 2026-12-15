@@ -152,3 +152,13 @@ def test_resolve_page_owner_with_fake_mirror():
     assert resolve_page_owner("alice", registry=REG, transport=lambda u, b: {"result": "0x" + "0" * 64}) is None
     assert resolve_page_owner("alice", registry=REG, transport=lambda u, b: (_ for _ in ()).throw(OSError())) is None
     assert resolve_page_owner("no spaces allowed", registry=REG) is None
+
+
+def test_every_flag_is_mapped_to_a_category():
+    from sra_riskgate.threats import FLAG_CATEGORY, THREATS, categories_for, threats_for
+    flags = [v for k, v in vars(vs).items() if k.startswith("F_") and isinstance(v, str)]
+    assert len(flags) == 13
+    assert all(f in FLAG_CATEGORY for f in flags)
+    assert "other" not in categories_for(flags)
+    assert all(t in THREATS for t in threats_for(flags))
+    assert threats_for([vs.F_SELLER]) == ["ASI01", "ASI02", "ASI07"]

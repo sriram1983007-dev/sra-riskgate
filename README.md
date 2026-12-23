@@ -1324,7 +1324,7 @@ Apache-2.0
 If you use sra-riskgate, the models, or the datasets, please cite the relevant work:
 
 - Address-poisoning measurement and dataset: Sriram Ramakrishnan, "Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence," Zenodo, 2026. DOI: [10.5281/zenodo.25560342](https://doi.org/10.5281/zenodo.25560342)
-- SRA-RiskGate model, benchmark and library: Sriram Ramakrishnan, "SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs," Zenodo, 2026. DOI: [10.5281/zenodo.23715017](https://doi.org/10.5281/zenodo.23715017)
+- SRA-RiskGate model, benchmark and library: Sriram Ramakrishnan, "SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs," Zenodo, 2026. DOI: [10.5281/zenodo.23797581](https://doi.org/10.5281/zenodo.23797581) (alphaXiv: https://www.alphaxiv.org/abs/2610.sra-riskgate-stablecoin-payment-safety)
 - Model artifact: SRA-RiskGate-4B, Hugging Face. DOI: [10.57967/hf/11215](https://doi.org/10.57967/hf/11215)
 - The Deference Gap (registered protocol and pilot): Sriram Ramakrishnan, Zenodo, 2026. DOI: [10.5281/zenodo.24239918](https://doi.org/10.5281/zenodo.24239918)
 - Book: Sriram Ramakrishnan, "The Architecture of Modern Digital Finance: Blockchain, Stablecoins, CBDCs, Digital Assets, and Embedded Payment Systems," Deep Science Publishing. DOI: [10.70593/978-93-7185-969-1](https://doi.org/10.70593/978-93-7185-969-1)
@@ -1342,8 +1342,9 @@ If you use sra-riskgate, the models, or the datasets, please cite the relevant w
   author = {Sriram Ramakrishnan},
   title = {SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs},
   year = {2026},
-  doi = {10.5281/zenodo.23715017},
-  url = {https://doi.org/10.5281/zenodo.23715017}
+  doi = {10.5281/zenodo.23797581},
+  url = {https://www.alphaxiv.org/abs/2610.sra-riskgate-stablecoin-payment-safety},
+    keywords = {Artificial Intelligence (cs.AI), Cryptography and Security (cs.CR), Machine Learning (cs.LG), Stablecoin Payments, AI Agents, Prompt Injection, Payment Risk Gating, Dispute Adjudication, QLoRA}
 }
 
 @misc{ramakrishnan2026riskgate4b,

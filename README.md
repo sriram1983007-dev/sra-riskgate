@@ -1317,3 +1317,18 @@ If you use the benchmark, the model or the library, please cite the paper:
 ## License
 
 Apache-2.0
+
+## Cite this work
+
+If you use sra-riskgate or the address-poisoning dataset, please cite: Sriram Ramakrishnan, "Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence," Zenodo, December 23, 2026. DOI: 10.5281/zenodo.25560342 https://doi.org/10.5281/zenodo.25560342
+
+```bibtex
+@misc{ramakrishnan2026poisoning,
+  author={Ramakrishnan, Sriram},
+  title={Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25560342},
+  url={https://doi.org/10.5281/zenodo.25560342}
+}
+```

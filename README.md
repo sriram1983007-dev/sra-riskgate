@@ -1320,15 +1320,53 @@ Apache-2.0
 
 ## Cite this work
 
-If you use sra-riskgate or the address-poisoning dataset, please cite: Sriram Ramakrishnan, "Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence," Zenodo, December 23, 2026. DOI: 10.5281/zenodo.25560342 https://doi.org/10.5281/zenodo.25560342
+
+If you use sra-riskgate, the models, or the datasets, please cite the relevant work:
+
+- Address-poisoning measurement and dataset: Sriram Ramakrishnan, "Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence," Zenodo, 2026. DOI: [10.5281/zenodo.25560342](https://doi.org/10.5281/zenodo.25560342)
+- SRA-RiskGate model, benchmark and library: Sriram Ramakrishnan, "SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs," Zenodo, 2026. DOI: [10.5281/zenodo.23715017](https://doi.org/10.5281/zenodo.23715017)
+- Model artifact: SRA-RiskGate-4B, Hugging Face. DOI: [10.57967/hf/11215](https://doi.org/10.57967/hf/11215)
+- The Deference Gap (registered protocol and pilot): Sriram Ramakrishnan, Zenodo, 2026. DOI: [10.5281/zenodo.24239918](https://doi.org/10.5281/zenodo.24239918)
+- Book: Sriram Ramakrishnan, "The Architecture of Modern Digital Finance: Blockchain, Stablecoins, CBDCs, Digital Assets, and Embedded Payment Systems," Deep Science Publishing. DOI: [10.70593/978-93-7185-969-1](https://doi.org/10.70593/978-93-7185-969-1)
 
 ```bibtex
 @misc{ramakrishnan2026poisoning,
-  author={Ramakrishnan, Sriram},
-  title={Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence},
-  year={2026},
-  publisher={Zenodo},
-  doi={10.5281/zenodo.25560342},
-  url={https://doi.org/10.5281/zenodo.25560342}
+  author = {Sriram Ramakrishnan},
+  title = {Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence},
+  year = {2026},
+  doi = {10.5281/zenodo.25560342},
+  url = {https://doi.org/10.5281/zenodo.25560342}
+}
+
+@misc{ramakrishnan2026srariskgate,
+  author = {Sriram Ramakrishnan},
+  title = {SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs},
+  year = {2026},
+  doi = {10.5281/zenodo.23715017},
+  url = {https://doi.org/10.5281/zenodo.23715017}
+}
+
+@misc{ramakrishnan2026riskgate4b,
+  author = {Sriram Ramakrishnan},
+  title = {SRA-RiskGate-4B},
+  year = {2026},
+  doi = {10.57967/hf/11215},
+  url = {https://doi.org/10.57967/hf/11215}
+}
+
+@misc{ramakrishnan2026deferencegap,
+  author = {Sriram Ramakrishnan},
+  title = {The Deference Gap},
+  year = {2026},
+  doi = {10.5281/zenodo.24239918},
+  url = {https://doi.org/10.5281/zenodo.24239918}
+}
+
+@book{ramakrishnan2026architecture,
+  author = {Sriram Ramakrishnan},
+  title = {The Architecture of Modern Digital Finance: Blockchain, Stablecoins, CBDCs, Digital Assets, and Embedded Payment Systems},
+  year = {2026},
+  doi = {10.70593/978-93-7185-969-1},
+  url = {https://doi.org/10.70593/978-93-7185-969-1}
 }
 ```

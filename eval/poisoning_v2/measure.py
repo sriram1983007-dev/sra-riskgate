@@ -45,14 +45,14 @@ CHAINS = {
     "ethereum": {"chain_id": 1, "table": "bigquery-public-data.goog_blockchain_ethereum_mainnet_us.token_transfers",
                  "tokens": {"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "USDC",
                             "0xdac17f958d2ee523a2206206994597c13d831ec7": "USDT"}},
-    "arbitrum": {"chain_id": 42161, "table": "bigquery-public-data.goog_blockchain_arbitrum_one_us.token_transfers",
+    "arbitrum": {"chain_id": 42161, "table": "bigquery-public-data.goog_blockchain_arbitrum_one_us.logs", "source": "logs",
                  "tokens": {"0xaf88d065e77c8cc2239327c5edb3a432268e5831": "USDC"}},
-    "optimism": {"chain_id": 10, "table": "bigquery-public-data.goog_blockchain_optimism_mainnet_us.token_transfers",
+    "optimism": {"chain_id": 10, "table": "bigquery-public-data.goog_blockchain_optimism_mainnet_us.logs", "source": "logs",
                  "tokens": {"0x0b2c639c533813f4aa9d7837caf62653d097ff85": "USDC"}},
-    "polygon": {"chain_id": 137, "table": "bigquery-public-data.goog_blockchain_polygon_mainnet_us.token_transfers",
+    "polygon": {"chain_id": 137, "table": "bigquery-public-data.goog_blockchain_polygon_mainnet_us.logs", "source": "logs",
                 "tokens": {"0x3c499c542cef5e3811e1192ce70d8cc03d5c3359": "USDC"}},
     "avalanche": {"chain_id": 43114,
-                  "table": "bigquery-public-data.goog_blockchain_avalanche_contract_chain_us.token_transfers",
+                  "table": "bigquery-public-data.goog_blockchain_avalanche_contract_chain_us.logs", "source": "logs",
                   "tokens": {"0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": "USDC"}},
 }
 ONE = 1_000_000          # 1 token, 6 decimals
@@ -60,13 +60,34 @@ MAX_CANDIDATES = 5       # busy-wallet rule, as in version 1
 NORMAL_DAYS = 30
 
 
-def base_sql(table: str) -> str:
+TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
+
+def source_sql(table: str) -> str:
+    """One row per token transfer: ts, tx, token, f, r, q. A ``token_transfers`` table is read directly; a ``logs``
+    table (chains without token_transfers) is decoded from ERC-20 Transfer events. Amounts above 2^63 base units
+    (9.2 trillion tokens) are left out of the logs path; no USDC transfer is that large."""
+    if table.endswith(".logs"):
+        return f"""
+  SELECT block_timestamp AS ts, transaction_hash AS tx, LOWER(address) AS token,
+         CONCAT('0x', SUBSTR(LOWER(topics[SAFE_OFFSET(1)]), 27)) AS f,
+         CONCAT('0x', SUBSTR(LOWER(topics[SAFE_OFFSET(2)]), 27)) AS r,
+         CAST(SAFE_CAST(CONCAT('0x', SUBSTR(data, -16)) AS INT64) AS BIGNUMERIC) AS q
+  FROM `{table}`
+  WHERE block_timestamp >= @start AND LOWER(address) IN UNNEST(@tokens)
+    AND ARRAY_LENGTH(topics) = 3 AND LOWER(topics[SAFE_OFFSET(0)]) = '{TRANSFER_TOPIC}'
+    AND LENGTH(data) = 66 AND SUBSTR(data, 3, 48) = REPEAT('0', 48)
+    AND SAFE_CAST(CONCAT('0x', SUBSTR(data, -16)) AS INT64) IS NOT NULL"""
     return f"""
-t AS (
   SELECT block_timestamp AS ts, transaction_hash AS tx, LOWER(address) AS token,
          LOWER(from_address) AS f, LOWER(to_address) AS r, SAFE_CAST(quantity AS BIGNUMERIC) AS q
   FROM `{table}`
-  WHERE block_timestamp >= @start AND LOWER(address) IN UNNEST(@tokens)
+  WHERE block_timestamp >= @start AND LOWER(address) IN UNNEST(@tokens)"""
+
+
+def base_sql(table: str) -> str:
+    return f"""
+t AS ({source_sql(table)}
 ),
 pay AS (SELECT * FROM t WHERE q >= {ONE}),
 pair AS (
@@ -342,7 +363,9 @@ def main() -> int:
     if failed:
         print("  failed chains:", ", ".join(failed))
     if args.check:
-        print("\nAll queries above are valid. Run again without --check to fetch the data.")
+        ok = [c for c in chains if c not in failed]
+        print(f"\nValid for: {', '.join(ok) or 'none'}." + (f" Failed: {', '.join(failed)}." if failed else "")
+              + " Run again without --check to fetch the data.")
         return 0
     overall = {**combine(summaries), "window_days": args.days, "failed_chains": failed,
                "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

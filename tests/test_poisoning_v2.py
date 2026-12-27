@@ -78,3 +78,9 @@ def test_sql_uses_the_chain_table():
     for name, cfg in m.CHAINS.items():
         assert cfg["table"] in m.attacks_sql(cfg["table"]) and "@tokens" in m.normal_sql(cfg["table"])
         assert all(t == t.lower() and len(t) == 42 for t in cfg["tokens"])
+
+
+def test_logs_source_for_chains_without_token_transfers():
+    sql = m.attacks_sql(m.CHAINS["arbitrum"]["table"])
+    assert ".logs`" in sql and m.TRANSFER_TOPIC in sql and "topics[SAFE_OFFSET(2)]" in sql
+    assert "from_address" in m.attacks_sql(m.CHAINS["ethereum"]["table"])

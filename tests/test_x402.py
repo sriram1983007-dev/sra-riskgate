@@ -95,7 +95,7 @@ def test_bad_amounts_are_aborted(amount):
 
 def test_unsupported_asset_and_network_fail_closed_by_default():
     assert "sra_riskgate_unsupported_asset" in run_verify(RiskGateX402Hooks(), req(asset="0x" + "c" * 40))
-    assert "sra_riskgate_unsupported_asset" in run_verify(RiskGateX402Hooks(), req(network="eip155:137"))
+    assert "sra_riskgate_unsupported_asset" in run_verify(RiskGateX402Hooks(), req(network="eip155:56"))
     assert run_verify(RiskGateX402Hooks(allow_unsupported_assets=True), req(asset="0x" + "c" * 40)) == "passed"
 
 

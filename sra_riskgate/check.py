@@ -207,7 +207,8 @@ def check_payment(
           ``expected_delegates`` is validated even without ``account_code``.
       2. Supported asset and chain: ``token`` must be one of ``allowed_tokens`` (default ``["USDC"]``) and
          listed on ``chain_id``, otherwise HOLD (UNSUPPORTED_ASSET or UNSUPPORTED_CHAIN). Listed: USDC on
-         Ethereum (1), Base (8453), Base Sepolia (84532), Arc (5042) and Arc Testnet (5042002); USDT on
+         Ethereum (1), Base (8453), Arbitrum One (42161), OP Mainnet (10), Polygon PoS (137), Avalanche C-Chain
+         (43114, all 2.2.0+), Base Sepolia (84532), Arc (5042) and Arc Testnet (5042002); USDT on
          Ethereum; USDB (Bridge) on Ethereum and Base; USDG on Ethereum and Robinhood Chain (4663).
          Enable the others with ``allowed_tokens=["USDC", "USDT", "USDB", "USDG"]``. ``max_amount`` and
          ``peg_deviation_pct`` then apply to the token being paid: pass that token's own peg.

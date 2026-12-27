@@ -163,7 +163,7 @@ def test_usdc_of_another_chain_is_held():
 
 def test_unsupported_chain_is_held():
     td = auth()
-    td["domain"]["chainId"] = 137
+    td["domain"]["chainId"] = 56
     assert check(td).flags == ["UNSUPPORTED_CHAIN"]
 
 

@@ -732,7 +732,7 @@ self-asserted claims). Only the real GatewayWallet is trusted:
 | Valid for less than three days (Gateway would reject it) | `GATEWAY_VALIDITY_TOO_SHORT` |
 | Valid for longer than `max_gateway_validity_seconds` (default 8 days; Circle's SDK signs for 7 days plus 100 seconds) | `LONG_LIVED_AUTHORIZATION` |
 
-GatewayWallet is `0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE` on Ethereum, Base and Arc, and
+GatewayWallet is `0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE` on Ethereum, Base, Arbitrum, OP Mainnet, Polygon, Avalanche and Arc, and
 `0x0077777d7EBA4688BDeF3E311b846F25870A19B9` on Base Sepolia and Arc Testnet
 ([Circle's contract addresses](https://developers.circle.com/gateway/references/contract-addresses)).
 
@@ -1165,7 +1165,7 @@ client = RiskGateX402Hooks(max_amount=50, payer_address=MY_WALLET).attach_to_cli
 
 Rejected, held, malformed or unknown payments are aborted with a reason starting with
 `sra_riskgate_` (for example `sra_riskgate_hold`), which x402 raises as `PaymentAbortedError` (on a facilitator, x402 2.28+ raises `VerifyError` or `SettleError` instead).
-USDC on Ethereum, Base, Base Sepolia, Arc and Arc Testnet is checked; other assets are aborted unless
+USDC on Ethereum, Base, Arbitrum, OP Mainnet, Polygon, Avalanche, Base Sepolia, Arc and Arc Testnet is checked; other assets are aborted unless
 `allow_unsupported_assets=True`. Pass `peg_feed` to enable depeg checks and `on_decision` to log
 every decision. x402's own client spend controls stay active alongside these checks.
 

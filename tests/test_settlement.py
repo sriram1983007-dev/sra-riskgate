@@ -122,7 +122,7 @@ def test_malformed_receipts_fail_closed(rc):
                                      ({"amount": "0.0000001"}, "CONFIGURATION_ERROR"),
                                      ({"amount": "lots"}, "CONFIGURATION_ERROR"),
                                      ({"authorization_nonce": "0x12"}, "CONFIGURATION_ERROR"),
-                                     ({"chain_id": 137}, "UNSUPPORTED_CHAIN")])
+                                     ({"chain_id": 56}, "UNSUPPORTED_CHAIN")])
 def test_bad_arguments(kw, flag):
     assert verify(receipt(transfer(AGENT, PAYEE, 10_000)), **kw).flags == [flag]
 

@@ -5,9 +5,15 @@ from typing import Optional
 
 USDC_DECIMALS = 6
 
+# Native (Circle-issued) USDC only, from https://developers.circle.com/stablecoins/usdc-contract-addresses;
+# bridged USDC.e contracts are deliberately absent.
 USDC_ADDRESSES: dict[int, str] = {
     1: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",      # Ethereum mainnet
     8453: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",   # Base mainnet
+    42161: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",  # Arbitrum One (2.2.0+)
+    10: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",     # OP Mainnet (2.2.0+)
+    137: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",    # Polygon PoS (2.2.0+)
+    43114: "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",  # Avalanche C-Chain (2.2.0+)
     84532: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",  # Base Sepolia
     5042: "0x3600000000000000000000000000000000000000",   # Arc mainnet: ERC-20 interface to native USDC
     5042002: "0x3600000000000000000000000000000000000000",  # Arc testnet
@@ -181,6 +187,7 @@ def parse_allowed_tokens(allowed: object) -> frozenset[str]:
 
 GATEWAY_WALLET_ADDRESSES: dict[int, str] = {
     1: _GATEWAY_MAINNET, 8453: _GATEWAY_MAINNET, 5042: _GATEWAY_MAINNET,
+    42161: _GATEWAY_MAINNET, 10: _GATEWAY_MAINNET, 137: _GATEWAY_MAINNET, 43114: _GATEWAY_MAINNET,
     84532: _GATEWAY_TESTNET, 5042002: _GATEWAY_TESTNET,
 }
 GATEWAY_BATCHED_DOMAIN = "GatewayWalletBatched"
@@ -195,6 +202,10 @@ def is_gateway_wallet(chain_id: Optional[int], contract: object) -> bool:
 LEGACY_NETWORKS: dict[str, int] = {
     "ethereum": 1,
     "base": 8453,
+    "arbitrum": 42161,
+    "optimism": 10,
+    "polygon": 137,
+    "avalanche": 43114,
     "base-sepolia": 84532,
     "arc": 5042,
     "arc-testnet": 5042002,

@@ -163,7 +163,7 @@ def test_plain_eth_send_is_held():
     (tx(value="lots"), "INVALID_TRANSACTION"),
     (tx(value=True), "INVALID_TRANSACTION"),
     (tx(chainId="mainnet"), "INVALID_TRANSACTION"),
-    (tx(chainId=137), "UNSUPPORTED_CHAIN"),
+    (tx(chainId=56), "UNSUPPORTED_CHAIN"),
     (tx(chainId=...), "INVALID_TRANSACTION"),
     (tx(**{"from": ...}), "INVALID_TRANSACTION"),
 ])

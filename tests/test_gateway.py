@@ -49,7 +49,7 @@ def test_mainnet_gateway_wallet_is_recognised(chain):
 
 def test_addresses_match_circle_reference():
     assert set(GATEWAY_WALLET_ADDRESSES) == set(USDC_ADDRESSES)
-    assert {GATEWAY_WALLET_ADDRESSES[c] for c in (1, 8453, 5042)} == {MAINNET_WALLET}
+    assert {GATEWAY_WALLET_ADDRESSES[c] for c in (1, 8453, 5042, 42161, 10, 137, 43114)} == {MAINNET_WALLET}
     assert {GATEWAY_WALLET_ADDRESSES[c] for c in (84532, 5042002)} == {TESTNET_WALLET}
 
 

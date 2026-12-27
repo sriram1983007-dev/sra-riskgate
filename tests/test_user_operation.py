@@ -124,7 +124,7 @@ def test_deployment_paymaster_and_7702_rules():
 def test_sender_chain_and_config_errors():
     data = cd("solady", "single_transfer")
     assert check_user_operation(op(data), chain_id=CHAIN, sender=OWNER_EOA).flags == ["USER_OPERATION_MISMATCH"]
-    assert check_user_operation(op(data), chain_id=137).flags == ["UNSUPPORTED_CHAIN"]
+    assert check_user_operation(op(data), chain_id=56).flags == ["UNSUPPORTED_CHAIN"]
     assert check_user_operation(op(data), chain_id=CHAIN, bogus=1).flags == ["CONFIGURATION_ERROR"]
     assert check_user_operation(op(data), chain_id=CHAIN, expected_paymasters="0xabc").flags == ["CONFIGURATION_ERROR"]
     assert check_user_operation("nope", chain_id=CHAIN).flags == ["INVALID_USER_OPERATION"]

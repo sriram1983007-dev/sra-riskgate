@@ -96,13 +96,13 @@ def test_without_feed_says_depeg_disabled():
     assert "Depeg check disabled" in run(MockWallet(), to=YOU, amount_usdc="5")
 
 
-@pytest.mark.parametrize("chain,proto,ok", [("8453", "evm", True), ("1", "evm", True), ("137", "evm", False), ("8453", "svm", False)])
+@pytest.mark.parametrize("chain,proto,ok", [("8453", "evm", True), ("1", "evm", True), ("56", "evm", False), ("8453", "svm", False)])
 def test_supports_network(chain, proto, ok):
     assert RiskGateActionProvider().supports_network(Network(protocol_family=proto, chain_id=chain)) is ok
 
 
 def test_unsupported_chain_hides_action():
-    kit = AgentKit(AgentKitConfig(wallet_provider=MockWallet("137"), action_providers=[RiskGateActionProvider()]))
+    kit = AgentKit(AgentKitConfig(wallet_provider=MockWallet("56"), action_providers=[RiskGateActionProvider()]))
     assert kit.get_actions() == []
 
 

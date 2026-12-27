@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0 — 2026-12-27
+
+### Added: native USDC on four more chains
+- USDC on **Arbitrum One (42161), OP Mainnet (10), Polygon PoS (137) and Avalanche C-Chain (43114)**, the
+  Circle-issued contracts from [Circle's list](https://developers.circle.com/stablecoins/usdc-contract-addresses).
+  Payments there were held as `UNSUPPORTED_CHAIN`; now every check runs. Bridged USDC.e is not USDC.
+- Circle Gateway's wallet on those chains (the same mainnet address); x402 v1 network names `arbitrum`,
+  `optimism`, `polygon`, `avalanche`.
+- **`eval/poisoning_v2/`**: the address-poisoning measurement on those chains plus Ethereum, over 12 months, with
+  version 1's labelling and cleaning fixed in `PROTOCOL.md` before any data was fetched.
+
+No decision changes on chains already listed.
+
 ## 2.1.1 — 2026-12-14
 
 No decision changes.

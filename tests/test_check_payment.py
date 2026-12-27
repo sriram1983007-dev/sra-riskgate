@@ -79,7 +79,7 @@ def test_invalid_payment_rejects(change):
     assert r.flags == ["INVALID_PAYMENT"]
 
 
-@pytest.mark.parametrize("chain_id", [137, 10, 0, -1, True, "8453", None])
+@pytest.mark.parametrize("chain_id", [56, 250, 0, -1, True, "8453", None])
 def test_unsupported_chain_holds(chain_id):
     r = check_payment(**{**OK, "chain_id": chain_id})
     assert r.decision == ActionDecision.HOLD

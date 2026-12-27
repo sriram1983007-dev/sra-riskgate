@@ -84,3 +84,11 @@ def test_logs_source_for_chains_without_token_transfers():
     sql = m.attacks_sql(m.CHAINS["arbitrum"]["table"])
     assert ".logs`" in sql and m.TRANSFER_TOPIC in sql and "topics[SAFE_OFFSET(2)]" in sql
     assert "from_address" in m.attacks_sql(m.CHAINS["ethereum"]["table"])
+
+
+def test_staged_queries_read_the_staged_table():
+    staged = "proj.sra_poisoning.transfers_arbitrum"
+    a = m.attacks_sql(m.CHAINS["arbitrum"]["table"], staged)
+    assert f"`{staged}`" in a and ".logs`" not in a
+    s = m.stage_sql(m.CHAINS["arbitrum"]["table"])
+    assert ".logs`" in s and m.TRANSFER_TOPIC in s

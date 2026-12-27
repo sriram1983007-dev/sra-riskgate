@@ -85,9 +85,21 @@ def source_sql(table: str) -> str:
   WHERE block_timestamp >= @start AND LOWER(address) IN UNNEST(@tokens)"""
 
 
-def base_sql(table: str) -> str:
+def staged_source_sql(staged: str) -> str:
+    """Read transfers already staged by stage_sql (one full scan per chain instead of two)."""
     return f"""
-t AS ({source_sql(table)}
+  SELECT ts, tx, token, f, r, q FROM `{staged}` WHERE ts >= @start AND token IN UNNEST(@tokens)"""
+
+
+def stage_sql(table: str) -> str:
+    """The chain's stablecoin transfers in the window, written once to a small table in your own project."""
+    return f"SELECT * FROM ({source_sql(table)}\n)"
+
+
+def base_sql(table: str, staged: str | None = None) -> str:
+    src = staged_source_sql(staged) if staged else source_sql(table)
+    return f"""
+t AS ({src}
 ),
 pay AS (SELECT * FROM t WHERE q >= {ONE}),
 pair AS (
@@ -98,9 +110,9 @@ pair AS (
 )"""
 
 
-def attacks_sql(table: str) -> str:
+def attacks_sql(table: str, staged: str | None = None) -> str:
     return f"""
-WITH {base_sql(table)},
+WITH {base_sql(table, staged)},
 dust AS (
   SELECT x, y, MIN(ts) AS dust_ts, ARRAY_AGG(tx ORDER BY ts LIMIT 1)[OFFSET(0)] AS dust_tx FROM (
     SELECT f AS x, r AS y, ts, tx FROM t WHERE q < {ONE}
@@ -120,9 +132,9 @@ FROM cand c LEFT JOIN dust d ON d.x = c.victim AND d.y = c.fake AND d.dust_ts < 
 """
 
 
-def normal_sql(table: str) -> str:
+def normal_sql(table: str, staged: str | None = None) -> str:
     return f"""
-WITH {base_sql(table)},
+WITH {base_sql(table, staged)},
 senders AS (SELECT f FROM pair GROUP BY f HAVING COUNT(*) BETWEEN 2 AND 200),
 sample AS (
   SELECT p.f, p.r, p.ts, p.tx, p.token, CAST(p.q AS STRING) AS q
@@ -135,18 +147,38 @@ FROM sample s
 """
 
 
-def run_queries(client, chain: str, days: int, n_normal: int, max_gb: float, check: bool):
-    """Dry-run, then (unless check) run, the two queries for one chain. Returns (raw, gb) or (None, gb)."""
+def run_queries(client, chain: str, days: int, n_normal: int, max_gb: float, check: bool,
+                stage_dataset: str | None = None):
+    """Dry-run, then (unless check) run, the queries for one chain. Returns (raw, gb) or (None, gb).
+
+    With ``stage_dataset``, the chain's transfers are first written once to ``<project>.<stage_dataset>.
+    transfers_<chain>``, and both analyses read that small table, so the public table is scanned once, not twice.
+    In --check mode only the staging scan is priced; the analyses of the staged table cost little."""
     from google.cloud import bigquery
     cfg = CHAINS[chain]
     now = dt.datetime.now(dt.timezone.utc)
     common = [bigquery.ScalarQueryParameter("start", "TIMESTAMP", now - dt.timedelta(days=days)),
               bigquery.ArrayQueryParameter("tokens", "STRING", list(cfg["tokens"]))]
-    jobs = {"attacks": (attacks_sql(cfg["table"]), []),
-            "normal": (normal_sql(cfg["table"]),
+    gb_total, staged = 0.0, None
+    if stage_dataset:
+        staged = f"{client.project}.{stage_dataset}.transfers_{chain}"
+        qcfg = dict(query_parameters=common)
+        dry = client.query(stage_sql(cfg["table"]), job_config=bigquery.QueryJobConfig(dry_run=True, **qcfg))
+        gb = dry.total_bytes_processed / 1e9
+        gb_total += gb
+        print(f"  {chain:<10} stage    scans {gb:,.1f} GB (once; the analyses then read the staged table)")
+        if check:
+            return None, gb_total
+        client.create_dataset(bigquery.Dataset(f"{client.project}.{stage_dataset}"), exists_ok=True)
+        client.query(stage_sql(cfg["table"]), job_config=bigquery.QueryJobConfig(
+            destination=staged, write_disposition="WRITE_TRUNCATE",
+            maximum_bytes_billed=int(max_gb * 1e9), **qcfg)).result()
+        print(f"  {chain:<10} stage    written to {staged}")
+    jobs = {"attacks": (attacks_sql(cfg["table"], staged), []),
+            "normal": (normal_sql(cfg["table"], staged),
                        [bigquery.ScalarQueryParameter("recent", "TIMESTAMP", now - dt.timedelta(days=NORMAL_DAYS)),
                         bigquery.ScalarQueryParameter("n", "INT64", n_normal)])}
-    out, gb_total = {}, 0.0
+    out = {}
     for name, (sql, extra) in jobs.items():
         qcfg = dict(query_parameters=common + extra, use_query_cache=True)
         dry = client.query(sql, job_config=bigquery.QueryJobConfig(dry_run=True, **qcfg))
@@ -323,6 +355,9 @@ def main() -> int:
     ap.add_argument("--days", type=int, default=365, help="window, default 365 (version 1: 90)")
     ap.add_argument("--normal", type=int, default=5000, help="normal payments sampled per chain (default 5000)")
     ap.add_argument("--max-gb", type=float, default=600, help="stop any single query that would scan more")
+    ap.add_argument("--stage", default="sra_poisoning",
+                    help="dataset in your project for the one-scan staging table (default sra_poisoning)")
+    ap.add_argument("--no-stage", action="store_true", help="scan the public table twice instead (version 2.0 runs)")
     ap.add_argument("--check", action="store_true", help="dry-run every query and print GB scanned; no cost")
     ap.add_argument("--private", default="poisoning_v2_PRIVATE")
     ap.add_argument("--public", default="poisoning_v2_public")
@@ -345,7 +380,8 @@ def main() -> int:
     summaries, total_gb, failed = [], 0.0, {}
     for chain in chains:
         try:
-            raw, gb = run_queries(client, chain, args.days, args.normal, args.max_gb, args.check)
+            raw, gb = run_queries(client, chain, args.days, args.normal, args.max_gb, args.check,
+                                  None if args.no_stage else args.stage)
         except Exception as e:  # a dataset that is missing or has another schema: report it, keep going
             failed[chain] = f"{type(e).__name__}: {str(e)[:300]}"
             print(f"  {chain:<10} FAILED: {failed[chain]}")

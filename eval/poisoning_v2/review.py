@@ -14,6 +14,8 @@ poisoning_v2_public/<chain>/review.json.
 """
 import argparse
 import csv
+import hashlib
+import hmac
 import json
 import os
 import statistics
@@ -32,7 +34,8 @@ def review(rows):
     rej = lambda r: "LOOKALIKE_RECIPIENT" in r["flags"]
     xs = sorted((amt(r) for r in kept), reverse=True)
     total = sum(xs)
-    return {
+    reasons = {id(r): "near_identical" for r in near} | {id(r): "payee_elsewhere" for r in elsewhere}
+    return reasons, {
         "excluded_near_identical": {"cases": len(near), "lost_usd": round(sum(map(amt, near)), 2)},
         "excluded_payee_elsewhere": {"cases": len(elsewhere), "lost_usd": round(sum(map(amt, elsewhere)), 2)},
         "attacks": len(kept), "victims": len({r["victim"] for r in kept}),
@@ -53,9 +56,18 @@ def main():
     a = ap.parse_args()
     for chain in a.chains.split(","):
         rows = list(csv.DictReader(open(os.path.join(a.private, chain, "attacks.csv"))))
-        res = review(rows)
+        reasons, res = review(rows)
         os.makedirs(os.path.join(a.public, chain), exist_ok=True)
         json.dump(res, open(os.path.join(a.public, chain, "review.json"), "w"), indent=2)
+        # Which published (anonymised) attacks the review excludes, by the same keyed hashes as attacks.csv
+        key = bytes.fromhex(open(os.path.join(a.private, "anonymisation_key.txt")).read().strip())
+        h = lambda x: "addr_" + hmac.new(key, x.encode(), hashlib.sha256).hexdigest()[:16]
+        with open(os.path.join(a.public, chain, "review_exclusions.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["victim", "fake", "loss_day", "reason"])
+            for r in rows:
+                if id(r) in reasons:
+                    w.writerow([h(r["victim"]), h(r["fake"]), r["loss_ts"][:10], reasons[id(r)]])
         print(chain, json.dumps(res, indent=2))
 
 

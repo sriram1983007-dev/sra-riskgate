@@ -1323,7 +1323,7 @@ Apache-2.0
 
 If you use sra-riskgate, the models, or the datasets, please cite the relevant work:
 
-- Address-poisoning measurement and dataset: Sriram Ramakrishnan, "Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence," Zenodo, 2026. DOI: [10.5281/zenodo.25560342](https://doi.org/10.5281/zenodo.25560342)
+- Address-poisoning measurement and dataset: Sriram Ramakrishnan, "Address Poisoning in Stablecoin Payments: A 12-Month Measurement on Ethereum and a Deterministic Pre-Sign Check," Zenodo, 2026, version 2. DOI: [10.5281/zenodo.25684591](https://doi.org/10.5281/zenodo.25684591); alphaXiv, 2026. DOI: [10.83249/7bvy-wc24](https://doi.org/10.83249/7bvy-wc24) (https://www.alphaxiv.org/abs/2612.stablecoin-address-poisoning-pre-sign-check) (version 1, 90 days: [10.5281/zenodo.25560342](https://doi.org/10.5281/zenodo.25560342))
 - SRA-RiskGate model, benchmark and library: Sriram Ramakrishnan, "SRA-RiskGate: A Benchmark and a 4B Model for Gating Stablecoin Payments Made by AI Agents, and the Checks the Model Still Needs," Zenodo, 2026. DOI: [10.5281/zenodo.23797581](https://doi.org/10.5281/zenodo.23797581) (alphaXiv: https://www.alphaxiv.org/abs/2610.sra-riskgate-stablecoin-payment-safety)
 - Model artifact: SRA-RiskGate-4B, Hugging Face. DOI: [10.57967/hf/11215](https://doi.org/10.57967/hf/11215)
 - The Deference Gap (registered protocol and pilot): Sriram Ramakrishnan, Zenodo, 2026. DOI: [10.5281/zenodo.24239918](https://doi.org/10.5281/zenodo.24239918)
@@ -1332,10 +1332,13 @@ If you use sra-riskgate, the models, or the datasets, please cite the relevant w
 ```bibtex
 @misc{ramakrishnan2026poisoning,
   author = {Sriram Ramakrishnan},
-  title = {Look-Alike Address Poisoning in Stablecoin Payments: A 90-Day Measurement on Ethereum and a Deterministic Pre-Sign Defence},
+  title = {Address Poisoning in Stablecoin Payments: A 12-Month Measurement on Ethereum and a Deterministic Pre-Sign Check},
   year = {2026},
-  doi = {10.5281/zenodo.25560342},
-  url = {https://doi.org/10.5281/zenodo.25560342}
+  publisher = {Zenodo},
+  version = {v2},
+  doi = {10.5281/zenodo.25684591},
+  url = {https://doi.org/10.5281/zenodo.25684591},
+  note = {Also on alphaXiv, DOI: 10.83249/7bvy-wc24, https://www.alphaxiv.org/abs/2612.stablecoin-address-poisoning-pre-sign-check}
 }
 
 @misc{ramakrishnan2026srariskgate,
